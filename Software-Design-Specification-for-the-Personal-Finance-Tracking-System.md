@@ -215,6 +215,10 @@ It includes all relevant entities and their relationships required to retrieve a
 - **StatisticsService** uses one **Database** (`1 - 1`)  
 - **StatisticsService** generates at most one **Statistics** per request (`1 - 0..1`)
 
+
+![Class Diagram](https://github.com/marinobarnjak/FinTrack/blob/main/Documentation/skica%20DK2.jpg)
+
+## 2.4. Complete Class Diagram
 **Class Diagram:**
 
 The complete class diagram shows all relevant classes used in the following use cases:
@@ -241,11 +245,7 @@ The diagram illustrates the relationships between users, transactions, categorie
 
 **Diagram:**
 
-![Class Diagram](https://github.com/marinobarnjak/FinTrack/blob/main/Documentation/skica%20DK2.jpg)
-
-## 2.4. Complete Class Diagram
-
-![Full Class Diagram](https://github.com/marinobarnjak/FinTrack/blob/main/Documentation/kompletan%20DK.jpg)
+![Full Class Diagram](https://github.com/marinobarnjak/FinTrack/blob/main/Documentation/complete%20DK.jpg)
 
 ## 2.5. Full Data Model (ERA Diagram)
 
