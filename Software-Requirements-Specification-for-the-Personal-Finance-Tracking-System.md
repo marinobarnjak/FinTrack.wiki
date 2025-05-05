@@ -110,16 +110,16 @@ No additional elements requiring special elaboration.
 
 ## 3. FUNCTIONAL REQUIREMENTS
 
-| ID | Requirement | Justification | Verification Method | Priority [1–5] | Source |
-|----|-------------|----------------|----------------------|----------------|--------|
-| FZ-1  | The system will allow users to view a list of recorded income and expenses. | Users need a clear overview of past transactions to analyze spending and plan finances. | After entering data, users can view the list in table or list format. | 1 | User requirement – student |
-| FZ-2  | The system will allow users to add new income or expenses. | Recording transactions is essential functionality. | After submitting a form, the new record is shown in the list. | 1 | User requirement – student |
-| FZ-3  | The system will show a pie chart displaying expenses by category. | Visual representation helps users better understand spending habits. | After adding expenses in multiple categories, the pie chart must show category distribution. | 2 | User requirement – student |
-| FZ-4  | The system will allow users to set spending limits for specific categories. | Limits help users control costs and avoid overspending. | The app alerts users when the limit is exceeded. | 2 | User requirement – student |
-| FZ-5  | The system will allow users to define savings goals over a time period. | Setting goals encourages better financial planning. | The app displays savings progress. | 3 | User requirement – student |
-| FZ-6  | The system will show the user's financial history. | Reviewing past months helps users identify habits and trends. | Users can select a date range to view past transactions. | 3 | User requirement – student |
-| FZ-7  | The system will include a login form for users. | Login helps protect data and enables possible future multi-user support. | The system shows the main screen only after successful login. | 4 | User requirement – student |
-| FZ-8  | The system will generate a monthly expense report. | The report will include totals, category summaries, and comparisons across months with tables and charts. | After data entry, a full report view is available. | 1 | User requirement – student |
+| ID  | Requirement | Justification | Verification Method | Priority [1–5] | Source |
+|-----|-------------|----------------|----------------------|----------------|--------|
+| FZ-1 | The system will allow users to view a list of recorded income and expenses. | Users need a clear overview of past transactions to analyze spending and plan finances. | After entering data, users can view the list in table or list format. | 1 | User requirement – student |
+| FZ-2 | The system will allow users to add new income or expenses. | Recording transactions is essential functionality. | After submitting a form, the new record is shown in the list. | 1 | User requirement – student |
+| FZ-3 | The system will show a pie chart displaying expenses by category. | Visual representation helps users better understand spending habits. | After adding expenses in multiple categories, the pie chart must show category distribution. | 2 | User requirement – student |
+| FZ-4 | The system will allow users to set spending limits for specific categories. | Limits help users control costs and avoid overspending. | The app alerts users when the limit is exceeded. | 2 | User requirement – student |
+| FZ-5 | The system will allow users to define savings goals over a time period. | Setting goals encourages better financial planning. | The app displays savings progress. | 3 | User requirement – student |
+| FZ-6 | The system will show the user's financial history. | Reviewing past months helps users identify habits and trends. | Users can select a date range to view past transactions. | 3 | User requirement – student |
+| FZ-7 | The system will include a login form for users. | Login helps protect data and enables possible future multi-user support. | The system shows the main screen only after successful login. | 4 | User requirement – student |
+| FZ-8 | The system will generate a monthly expense report. | The report will include totals, category summaries, and comparisons across months with tables and charts. | After data entry, a full report view is available. | 1 | User requirement – student |
 
 ### 3.1 Requirements Implementation Plan
 
