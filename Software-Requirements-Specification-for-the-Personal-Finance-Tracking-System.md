@@ -110,7 +110,7 @@ No additional elements requiring special elaboration.
 
 ## 3. FUNCTIONAL REQUIREMENTS
 
-| ID   | Requirement | Justification | Verification Method | Priority [1–5] | Source |
+|  **ID**   | Requirement | Justification | Verification Method | Priority [1–5] | Source |
 |------|-------------|----------------|----------------------|----------------|--------|
 | FZ-1 | The system will allow users to view a list of recorded income and expenses. | Users need a clear overview of past transactions to analyze spending and plan finances. | After entering data, users can view the list in table or list format. | 1 | User requirement – student |
 | FZ-2 | The system will allow users to add new income or expenses. | Recording transactions is essential functionality. | After submitting a form, the new record is shown in the list. | 1 | User requirement – student |
