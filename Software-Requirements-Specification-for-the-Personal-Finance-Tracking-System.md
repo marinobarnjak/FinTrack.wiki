@@ -183,7 +183,7 @@ No additional non-functional elements identified.
 
 ### 5.1 Login Screen
 
-![Login Screen](https://github.com/foivz/pi2025-zadace-mbarnjak23/blob/00b2fe95134c89442abcd5b41960d6d31fa32e55/Documentation/Prijava%20korisnika.png)
+![Login Screen](Documentation/Prijava korisnika.png)
 
 ### 5.2 New Entry
 
