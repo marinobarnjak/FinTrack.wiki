@@ -27,7 +27,7 @@ Identified use cases include:
 
 Some functionalities include `<<include>>` links to core functions (e.g., view transactions), while optional actions (e.g., update or delete transaction) are marked as `<<extend>>`.
 
-![Use Case Sketch](https://github.com/foivz/pi2025-zadace-mbarnjak23/blob/master/Documentation/skica%20UC1.jpg)
+![Use Case Sketch](https://github.com/marinobarnjak/FinTrack/blob/main/Documentation/skica%20UC1.jpg)
 
 ## 2.2. Use Case Specification – Enter Income or Expense
 
@@ -59,7 +59,7 @@ The user enters transaction data via a form with the following fields:
 
 After completing the fields, the user confirms by clicking the **CONFIRM** button.
 
-![New Entry Sketch](https://github.com/foivz/pi2025-zadace-mbarnjak23/blob/00b2fe95134c89442abcd5b41960d6d31fa32e55/Documentation/Novi%20unos.png)
+![New Entry Sketch](https://github.com/marinobarnjak/FinTrack/blob/main/Documentation/Novi%20unos.png)
 
 ### 2.2.3. Sequence Diagram – Enter Income or Expense
 
@@ -86,7 +86,7 @@ This sequence diagram illustrates interaction between user (student) and system 
 * Controller returns result to UI
 * UI displays success or error message
 
-![Sequence Diagram](https://github.com/foivz/pi2025-zadace-mbarnjak23/blob/master/Documentation/skica%20DS1.jpg)
+![Sequence Diagram](https://github.com/marinobarnjak/FinTrack/blob/main/Documentation/skica%20DS1.jpg)
 
 ### 2.2.4. Activity Diagram – Enter Income or Expense
 
@@ -97,7 +97,7 @@ Swimlanes:
 * **Student:** initiates and inputs data
 * **System:** processes input and responds
 
-![Activity Diagram](https://github.com/foivz/pi2025-zadace-mbarnjak23/blob/master/Documentation/skica%20DA1.jpg)
+![Activity Diagram](https://github.com/marinobarnjak/FinTrack/blob/main/Documentation/skica%20DA1.jpg)
 
 ### 2.2.5. Class Diagram – Enter Income or Expense
 
@@ -116,7 +116,7 @@ Swimlanes:
 * Transaction → 1 Category
 * User → \* SpendingLimits, SavingsGoals, Reports
 
-![Class Diagram](https://github.com/foivz/pi2025-zadace-mbarnjak23/blob/master/Documentation/skica%20DK1.jpg)
+![Class Diagram](https://github.com/marinobarnjak/FinTrack/blob/main/Documentation/skica%20DK1.jpg)
 
 ## 2.3. Use Case Specification – Show Statistics (Pie Chart)
 
@@ -136,23 +136,23 @@ Swimlanes:
 
 ### 2.3.2. UI Mockup – Show Statistics (Pie Chart)
 
-![Pie Chart UI](https://github.com/foivz/pi2025-zadace-mbarnjak23/blob/master/Documentation/Statistika%20tro%C5%A1kova%20\(pie%20chart\).png)
+![Pie Chart UI](https://github.com/marinobarnjak/FinTrack/blob/main/Documentation/Statistika%20tro%C5%A1kova%20(pie%20chart).png)
 
 ### 2.3.3. Sequence Diagram – Show Statistics (Pie Chart)
 
-![Sequence Diagram](https://github.com/foivz/pi2025-zadace-mbarnjak23/blob/master/Documentation/skica%20DS2.jpg)
+![Sequence Diagram](https://github.com/marinobarnjak/FinTrack/blob/main/Documentation/skica%20DS2.jpg)
 
 ### 2.3.4. Activity Diagram – Show Statistics (Pie Chart)
 
-![Activity Diagram](https://github.com/foivz/pi2025-zadace-mbarnjak23/blob/master/Documentation/skica%20DA2.jpg)
+![Activity Diagram](https://github.com/marinobarnjak/FinTrack/blob/main/Documentation/skica%20DA2.jpg)
 
 ### 2.3.5. Class Diagram – Show Statistics (Pie Chart)
 
-![Class Diagram](https://github.com/foivz/pi2025-zadace-mbarnjak23/blob/master/Documentation/skica%20DK2.jpg)
+![Class Diagram](https://github.com/marinobarnjak/FinTrack/blob/main/Documentation/skica%20DK2.jpg)
 
 ## 2.4. Complete Class Diagram
 
-![Full Class Diagram](https://github.com/foivz/pi2025-zadace-mbarnjak23/blob/master/Documentation/kompletan%20DK.jpg)
+![Full Class Diagram](https://github.com/marinobarnjak/FinTrack/blob/main/Documentation/kompletan%20DK.jpg)
 
 ## 2.5. Full Data Model (ERA Diagram)
 
@@ -218,7 +218,7 @@ Swimlanes:
 | User - SavingsGoal       | 1 - \*      | A user may have several goals            |
 | User - Report            | 1 - \*      | A user may have several reports          |
 
-![ERA Diagram](https://github.com/foivz/pi2025-zadace-mbarnjak23/blob/master/Documentation/ERA.jpg)
+![ERA Diagram](https://github.com/marinobarnjak/FinTrack/blob/main/Documentation/ERA.jpg)
 
 
 
