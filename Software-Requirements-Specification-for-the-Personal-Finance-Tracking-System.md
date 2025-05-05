@@ -187,8 +187,8 @@ No additional non-functional elements identified.
 
 ### 5.2 New Entry
 
-![New Entry Screen](https://github.com/foivz/pi2025-zadace-mbarnjak23/blob/00b2fe95134c89442abcd5b41960d6d31fa32e55/Documentation/Novi%20unos.png)
+![New Entry Screen](https://github.com/marinobarnjak/FinTrack/blob/main/Documentation/Novi%20unos.png)
 
 ### 5.3 Expense Statistics (Pie Chart)
 
-![Expense Statistics Pie Chart](https://github.com/foivz/pi2025-zadace-mbarnjak23/blob/00b2fe95134c89442abcd5b41960d6d31fa32e55/Documentation/Statistika%20tro%C5%A1kova%20(pie%20chart).png)
+![Expense Statistics Pie Chart](https://github.com/marinobarnjak/FinTrack/blob/main/Documentation/Statistika%20tro%C5%A1kova%20(pie%20chart).png)
