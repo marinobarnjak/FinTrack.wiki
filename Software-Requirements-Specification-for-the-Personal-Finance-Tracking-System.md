@@ -183,7 +183,7 @@ No additional non-functional elements identified.
 
 ### 5.1 Login Screen
 
-![Login Screen](Documentation/Prijava korisnika.png)
+![Login Screen](https://github.com/marinobarnjak/FinTrack/blob/main/Documentation/Prijava%20korisnika.png)
 
 ### 5.2 New Entry
 
