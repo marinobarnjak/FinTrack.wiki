@@ -136,17 +136,110 @@ Swimlanes:
 
 ### 2.3.2. UI Mockup – Show Statistics (Pie Chart)
 
+The following screen is part of the use case **Display Statistics (pie chart)**.
+
+### **Sketch – Expense Statistics**
+
+The user is shown a pie chart that visualizes the proportion of expenses by category for the selected time period.  
+Each sector of the chart displays the percentage that a given category (e.g., Food and Drink, Housing, Transportation) represents in the total expenses.
+
+The sketch includes:
+- Title “Expense Statistics (pie chart)”  
+- Percentage display for each category  
+- Colors and labels that visually distinguish the categories
+
+**Screen preview:**
+
 ![Pie Chart UI](https://github.com/marinobarnjak/FinTrack/blob/main/Documentation/Statistika%20tro%C5%A1kova%20(pie%20chart).png)
 
 ### 2.3.3. Sequence Diagram – Show Statistics (Pie Chart)
+
+The sequence diagram shows the communication between participants and system components during the execution of the use case **Display Statistics (pie chart)**.
+
+**Brief Description:**
+
+1. The student initiates the statistics view by opening the appropriate module.  
+2. The UI displays a time period selector, and the user chooses the desired month/year.  
+3. The Controller sends a request to the Statistics Service, which communicates with the database.  
+4. The system retrieves all transactions for the selected period and calculates the category shares.  
+5. Based on the results, the system displays the pie chart or a message indicating that no data is available.
+
+**Alternative Flow:**
+
+If there is **no data** for the selected period, the system returns a message instead of displaying the chart.
+
+**Sequence Diagram:**
 
 ![Sequence Diagram](https://github.com/marinobarnjak/FinTrack/blob/main/Documentation/skica%20DS2.jpg)
 
 ### 2.3.4. Activity Diagram – Show Statistics (Pie Chart)
 
+The activity diagram shows the flow of activities that occur during the use case **Display Statistics (pie chart)**.  
+The user opens the statistics module, selects a time period, and the system retrieves the relevant data and displays either a pie chart or a message indicating that no data is available.
+
+**Main Activity Flow:**
+
+1. Open the statistics module  
+2. Display time period selection menu  
+3. Select time period  
+4. Retrieve data from the database  
+5. Branch based on result:  
+   - If data exists:  
+     - Calculate category shares  
+     - Display pie chart  
+   - If no data:  
+     - Show message: "No data to display"
+
+**Activity Diagram:**
+
 ![Activity Diagram](https://github.com/marinobarnjak/FinTrack/blob/main/Documentation/skica%20DA2.jpg)
 
 ### 2.3.5. Class Diagram – Show Statistics (Pie Chart)
+
+The class diagram shows the static structure of the system for the use case **Display Statistics (pie chart)**.  
+It includes all relevant entities and their relationships required to retrieve and present statistical data to the user.
+
+**Classes:**
+
+- **Student**: the user who initiates the statistics display.  
+- **Transaction**: user's financial activity containing amount, date, description, and category reference.  
+- **Category**: grouping to which the transaction belongs (e.g., Food, Transport).  
+- **StatisticsService**: service class that retrieves and processes data for the pie chart.  
+- **Statistics**: result of processing; contains month, year, and calculated category shares.  
+- **Database**: layer enabling access to stored transactions.
+
+**Cardinalities:**
+
+- One **Student** has many **Transactions** (`1 - *`)  
+- Each **Transaction** belongs to exactly one **Category** (`* - 1`)  
+- **StatisticsService** uses one **Database** (`1 - 1`)  
+- **StatisticsService** generates at most one **Statistics** per request (`1 - 0..1`)
+
+**Class Diagram:**
+
+The complete class diagram shows all relevant classes used in the following use cases:
+- **UC1 – Enter Income or Expense**  
+- **UC2 – Display Statistics (Pie Chart)**
+
+The diagram illustrates the relationships between users, transactions, categories, the service layer, the database, and generated reports.
+
+**Classes:**
+
+- **User**: represents the application user; can have multiple transactions.  
+- **Transaction**: contains all data related to a financial activity (amount, date, description, type, category).  
+- **Category**: groups transactions by type (e.g., Food, Transport); allows category management.  
+- **StatisticsService**: core service responsible for retrieving data and generating reports and statistics.  
+- **Report**: contains statistical summaries of income and expenses for a specific time period.  
+- **Database**: mediates access to stored data (transactions).
+
+**Cardinalities:**
+
+- One **User** can have many **Transactions** (`1 - *`)  
+- Each **Transaction** belongs to exactly one **Category** (`* - 1`)  
+- **StatisticsService** uses one **Database** (`1 - 1`)  
+- **StatisticsService** generates at most one **Report** (`1 - 0..1`)
+
+**Diagram:**
 
 ![Class Diagram](https://github.com/marinobarnjak/FinTrack/blob/main/Documentation/skica%20DK2.jpg)
 
