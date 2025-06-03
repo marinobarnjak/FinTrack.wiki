@@ -29,7 +29,7 @@ Identificirani slučajevi korištenja uključuju:
 
 Dio funkcionalnosti sadrži veze `<<include>>` prema osnovnim funkcijama (npr. pregled transakcija), dok su opcionalne radnje (poput ažuriranja ili brisanja transakcija) označene kao `<<extend>>`.
 
-![skica UC1](https://github.com/foivz/pi2025-zadace-mbarnjak23/blob/master/Documentation/skica%20UC1.jpg)
+![skica UC1](https://github.com/marinobarnjak/FinTrack/blob/main/Documentation/skica%20UC1.jpg)
 
 ## 2.2. Specifikacija slučaja korištenja - Unos prihoda ili troška
 
@@ -64,7 +64,7 @@ Nakon popunjavanja podataka, korisnik potvrđuje unos klikom na gumb **POTVRDI**
 
 **Prikaz forme:**
 
-![skica 2 Novi unos](https://github.com/foivz/pi2025-zadace-mbarnjak23/blob/master/Documentation/Novi%20unos1.jpg)
+![skica 2 Novi unos](https://github.com/marinobarnjak/FinTrack/blob/main/Documentation/Novi%20unos1.jpg)
 
 
 ### 2.2.3. Dijagram slijeda - Unos prihoda ili troška
@@ -92,7 +92,7 @@ Sudionici uključuju korisnika, korisničko sučelje (UI), kontroler koji upravl
 - UI prikazuje poruku studentu (uspjeh/neuspjeh)
 
 
-![skica DS1](https://github.com/foivz/pi2025-zadace-mbarnjak23/blob/master/Documentation/skica%20DS1.jpg)
+![skica DS1](https://github.com/marinobarnjak/FinTrack/blob/main/Documentation/skica%20DS1.jpg)
 
 
 ### 2.2.4. Dijagram aktivnosti – Unos prihoda ili troška
@@ -118,7 +118,7 @@ Oba toka završavaju završnim čvorom.
 
 **Dijagram aktivnosti:**
 
-![skica DA1](https://github.com/foivz/pi2025-zadace-mbarnjak23/blob/master/Documentation/skica%20DA1.jpg)
+![skica DA1](https://github.com/marinobarnjak/FinTrack/blob/main/Documentation/skica%20DA1.jpg)
 
 
 ### 2.2.5. Dijagram klasa – Unos prihoda ili troška
@@ -142,7 +142,7 @@ Dijagram klasa prikazuje statičku strukturu sustava FinTrack relevantnu za slu�
 
 **Dijagram klasa:**
 
-![skica DK1](https://github.com/foivz/pi2025-zadace-mbarnjak23/blob/master/Documentation/skica%20DK1.jpg)
+![skica DK1](https://github.com/marinobarnjak/FinTrack/blob/main/Documentation/skica%20DK1..jpg)
 
 
 ## 2.3. Specifikacija slučaja korištenja - Prikaz statistike
@@ -180,7 +180,7 @@ Skica uključuje:
 
 **Prikaz ekrana:**
 
-![Statistika troškov](https://github.com/foivz/pi2025-zadace-mbarnjak23/blob/master/Documentation/Prikaz%20statistike.jpg)
+![Statistika troškov](https://github.com/marinobarnjak/FinTrack/blob/main/Documentation/Prikaz%20statistike.jpg)
 
 
 ### 2.3.3. Dijagram slijeda - Prikaz statistike
@@ -201,7 +201,7 @@ Ako za odabrano razdoblje **ne postoje podaci**, sustav vraća poruku umjesto pr
 
 **Dijagram slijeda:**
 
-![skica DS2](https://github.com/foivz/pi2025-zadace-mbarnjak23/blob/master/Documentation/skica%20DS2.jpg)
+![skica DS2](https://github.com/marinobarnjak/FinTrack/blob/main/Documentation/skica%20DS2.jpg)
 
 
 ### 2.3.4. Dijagram aktivnosti - Prikaz statistike
@@ -224,7 +224,7 @@ Korisnik otvara modul za statistiku, odabire vremensko razdoblje, a sustav dohva
 
 **Dijagram aktivnosti:**
 
-![skica DA2](https://github.com/foivz/pi2025-zadace-mbarnjak23/blob/master/Documentation/skica%20DA2.jpg)
+![skica DA2](https://github.com/marinobarnjak/FinTrack/blob/main/Documentation/skica%20DA2.jpg)
 
 
 ### 2.3.5. Dijagram klasa - Prikaz statistike
@@ -248,7 +248,7 @@ Dijagram klasa prikazuje statičku strukturu sustava **FinTrack** relevantnu za 
 
 **Dijagram klasa:**
 
-![skica DK2](https://github.com/foivz/pi2025-zadace-mbarnjak23/blob/master/Documentation/skica%20DK2.jpg)
+![skica DK2](https://github.com/marinobarnjak/FinTrack/blob/main/Documentation/skica%20DK2..jpg)
 
 
 ## 2.4. Kompletan dijagram klasa
@@ -277,7 +277,7 @@ Kompletan dijagram klasa prikazuje sve domenske i servisne klase sustava **FinTr
 
 **Dijagram:**
 
-![Kompletan DK](https://github.com/foivz/pi2025-zadace-mbarnjak23/blob/master/Documentation/kompletan%20DK.jpg)
+![Kompletan DK](https://github.com/marinobarnjak/FinTrack/blob/main/Documentation/kompletan%20DK.jpg)
 
 
 ## 2.5. Kompletan model podataka (ERA dijagram)
@@ -315,6 +315,6 @@ Entitet `Statistika` **nije uključen** u ERA model jer se ne pohranjuje u bazu 
 
 **ERA dijagram:**
 
-![ERA](https://github.com/foivz/pi2025-zadace-mbarnjak23/blob/master/Documentation/ERA.jpg)
+![ERA](https://github.com/marinobarnjak/FinTrack/blob/main/Documentation/ERA..jpg)
 
 
