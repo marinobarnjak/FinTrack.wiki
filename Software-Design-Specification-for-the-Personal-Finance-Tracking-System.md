@@ -241,16 +241,3 @@ NFZ-10 – Sustav će pohranjivati sve korisničke podatke isključivo lokalno, 
 
 Nema identificiranih dodatnih nefunkcionalnih zahtjeva.
 
-# 5. Skice zaslona
-
-## 5.1. Skica zaslona Prijava u sustav
-
-![skica 1 Prijava u sustav](https://github.com/foivz/pi2025-zadace-mbarnjak23/blob/00b2fe95134c89442abcd5b41960d6d31fa32e55/Documentation/Prijava%20korisnika.png)
-
-## 5.2. Skica zaslona Novi unos
-
-![skica 2 Novi unos](https://github.com/foivz/pi2025-zadace-mbarnjak23/blob/00b2fe95134c89442abcd5b41960d6d31fa32e55/Documentation/Novi%20unos.png)
-
-## 5.3. Skica zaslona Statistika troškova (pie chart)
-
-![skica 3 Statistika troškova (pie chart)](https://github.com/foivz/pi2025-zadace-mbarnjak23/blob/00b2fe95134c89442abcd5b41960d6d31fa32e55/Documentation/Statistika%20tro%C5%A1kova%20(pie%20chart).png)
