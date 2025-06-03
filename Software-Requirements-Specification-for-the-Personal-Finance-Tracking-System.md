@@ -1,194 +1,320 @@
-## Software Requirements Specification for the Personal Finance Tracking System
+# Specifikacija dizajna programskog proizvoda Sustav za praćenje osobnih financija
 
-**Course:** Software Engineering  
-**Academic Year:** 2024/2025  
-**Author:** Marino Barnjak  
-**Date:** March 24, 2025
+**Kolegij:** Programsko inženjerstvo  
 
-## 1. Introduction
+**Akademska godina:** 2024./2025.  
 
-### 1.1 Purpose
+**Autor:** Marino Barnjak  
 
-This document represents the software requirements specification for the Personal Finance Tracking System, primarily intended for students who are managing their personal finances independently for the first time. The specification is based on an analysis of personal spending problems and the need for users to have a clear overview of their income, expenses, and savings opportunities.
+## 2.1. Opis slučajeva korištenja
 
-The goal of this document is to serve as a guide for all participants involved in developing the software solution—from designers and developers to testers and project managers—by clearly defining the system's functionalities and goals.
+U nastavku je prikazan dijagram slučajeva korištenja (engl. Use Case Diagram) za aplikaciju FinTrack, koja omogućuje korisnicima praćenje osobnih prihoda i troškova.
 
-### 1.2 Scope
+Sustav koristi jednog aktera, student (odnosno korisnik aplikacije), koji može pristupiti svim funkcionalnostima unutar sustava. Funkcionalnosti obuhvaćaju unos, pregled, uređivanje i brisanje financijskih transakcija, definiranje financijskih ciljeva, postavljanje limita potrošnje te generiranje izvještaja i vizualizacija podataka.
 
-The software solution, FinTrack, is designed as a desktop application that enables students to manage their personal finances easily and efficiently. It is intended for students who want to track their income, expenses, spending by categories, and financial habits over time.
+Dijagram prikazuje međusobne odnose između korisnika i funkcionalnosti, uključujući i odnose `<<include>>` i `<<extend>>`, koji označavaju ovisnosti među funkcijama.
 
-FinTrack is a completely new solution and provides users with the ability to:
+Identificirani slučajevi korištenja uključuju:
 
-- Enter and categorize income and expenses  
-- View financial data and statistics  
-- Set spending limits and savings goals  
-- Track financial history
+- Prijava korisnika  
+- Unos prihoda ili troška  
+- Pregled transakcija  
+- Ažuriranje transakcije  
+- Brisanje transakcije  
+- Postavljanje limita potrošnje  
+- Postavljanje cilja štednje  
+- Generiranje mjesečnog izvještaja  
+- Prikaz statistike 
+- Prikaz financijske povijesti  
 
-The application will not include advanced features such as automatic bank synchronization, investment tracking, or shared budgets.
+Dio funkcionalnosti sadrži veze `<<include>>` prema osnovnim funkcijama (npr. pregled transakcija), dok su opcionalne radnje (poput ažuriranja ili brisanja transakcija) označene kao `<<extend>>`.
 
-It is expected that FinTrack will significantly improve everyday financial management by offering better spending insights, promoting savings awareness, and helping users make smarter financial decisions.
+![skica UC1](https://github.com/foivz/pi2025-zadace-mbarnjak23/blob/master/Documentation/skica%20UC1.jpg)
 
-### 1.3 Definitions, Acronyms, and Abbreviations
+## 2.2. Specifikacija slučaja korištenja - Unos prihoda ili troška
 
-- **FinTrack** – name of the personal finance tracking software.  
-- **Income** – all financial inflows such as scholarships, student jobs, gifts, etc.  
-- **Expenses** – all financial outflows such as food, rent, utilities, entertainment, transportation.  
-- **Expense Category** – predefined or user-defined labels grouping expenses (e.g., food, transport, entertainment).  
-- **Spending Limit** – amount set by the user as the upper limit for spending within a category or time frame.  
-- **Savings Goal** – desired amount the user aims to save within a given time period.
+### 2.2.1. Detaljna specifikacija slučaja korištenja – Unos prihoda ili troška
 
-### 1.4 References
+| Naziv | Unos prihoda ili troška |
+|-------|--------------------------|
+| Kratki opis | Korisnik unosi podatke o novoj financijskoj transakciji – bilo prihodu ili trošku. Podaci uključuju iznos, kategoriju, datum, opis i vrstu transakcije. Sustav provodi validaciju i sprema zapis u bazu podataka. |
+| Sudionici | Student |
+| Okidač | Student odabire opciju za unos nove transakcije u sučelju aplikacije |
+| Preduvjet | Korisnik mora biti prijavljen u sustav |
+| Stanje sustava nakon uspješnog izvršenja | Transakcija je uspješno pohranjena i prikazana u pregledu svih transakcija |
+| Iznimke | Nisu uneseni svi obavezni podaci ili podaci nisu valjani |
+| Stanje sustava nakon pojave iznimke | Sustav prikazuje poruku o grešci i korisniku omogućuje ispravak podataka |
+| Standardni proces | (1) Korisnik odabire opciju za unos transakcije  <br> (2) Sustav prikazuje formu za unos  <br> (3) Korisnik unosi podatke (iznos, datum, opis, kategorija, tip)  <br> (4) Korisnik potvrđuje unos  <br> (5) Sustav provodi validaciju podataka  <br> (6) Ako su podaci ispravni, transakcija se sprema  <br> (7) Prikazuje se poruka o uspješnom unosu |
+| Alternativni procesi | A – Podaci nisu ispravno uneseni  <br> (5a) Sustav prikazuje poruku o grešci  <br> (6a) Korisnik ispravlja podatke i ponovno potvrđuje unos |
 
-1. Document \"User Requirements – Personal Finance Tracking Software\"  
-2. Document \"2.2 Guidelines for Writing Requirements\"  
-3. IEEE 830-1998 – Recommended Practice for Software Requirements Specifications [Online]
 
-### 1.5 Document Structure
+### 2.2.2. Skice ekrana uključenih u - Unos prihoda ili troška
 
-**Chapter 2 – General Description**  
-Describes the system context, high-level functionalities, system users, constraints, assumptions, and dependencies.
+U nastavku je prikazana skica ekrana koji je uključen u slučaj korištenja **Unos prihoda ili troška**.
 
-**Chapter 3 – Specific Functional Requirements**  
-Lists all functional requirements related to data entry, display, processing, and storage.
+Korisnik unosi osnovne podatke o financijskoj transakciji putem forme koja sadrži sljedeća polja:
 
-**Chapter 4 – Non-Functional Requirements**  
-Covers UI design, performance, security, and technical constraints.
+- Vrsta transakcije (prihod ili rashod)
+- Kategorija (odabir iz unaprijed definiranih stavki)
+- Iznos (brojčana vrijednost)
+- Datum
+- Opis (neobavezno)
 
-**Chapter 5 – UI Sketches**  
-Presents screen mockups to illustrate user interface and interaction.
+Nakon popunjavanja podataka, korisnik potvrđuje unos klikom na gumb **POTVRDI**.
 
----
+**Prikaz forme:**
 
-## 2. General Description
+![skica 2 Novi unos](https://github.com/foivz/pi2025-zadace-mbarnjak23/blob/master/Documentation/Novi%20unos1.jpg)
 
-### 2.1 Product Perspective
 
-FinTrack is designed as a standalone desktop application. It is a completely new software product created to solve the problem of managing personal finances.
+### 2.2.3. Dijagram slijeda - Unos prihoda ili troška
 
-All data entry and processing is handled locally within the application.
+Dijagram slijeda prikazuje interakciju između korisnika (studenta) i sustava tijekom procesa unosa nove transakcije.  
+Sudionici uključuju korisnika, korisničko sučelje (UI), kontroler koji upravlja logikom, servis koji provodi validaciju i komunikaciju s bazom, te samu bazu podataka.
 
-FinTrack is compatible with Windows 10 and later, and macOS Big Sur and later. It uses a local SQLite database to store user data, including income, expenses, financial categories, savings goals, and other records.
+**Sudionici:**
+- Student: inicira proces unosa
+- UI (Korisničko sučelje): prikazuje formu i rezultate
+- Kontroler: obrađuje unos i koordinira validaciju
+- Servis: validira podatke i sprema u bazu
+- Baza: trajno pohranjuje podatke
 
-### 2.2 Product Functions
+**Glavni tok:**
+- Student odabire opciju "Unos transakcije"
+- UI prikazuje formu
+- Student unosi podatke i potvrđuje
+- UI šalje podatke kontroleru
+- Kontroler prosljeđuje podatke servisu
+- Servis provodi validaciju i šalje podatke u bazu
+- Baza vraća potvrdu ili grešku
+- Servis vraća rezultat kontroleru
+- Kontroler vraća rezultat UI-ju
+- UI prikazuje poruku studentu (uspjeh/neuspjeh)
 
-FinTrack users expect the following features:
 
-- View list of all recorded income and expenses  
-- Add new income or expense  
-- Generate monthly spending reports  
-- Show expense distribution by category (pie chart)  
-- Set spending limits by category  
-- Set savings goals  
-- View financial history  
-- User login
+![skica DS1](https://github.com/foivz/pi2025-zadace-mbarnjak23/blob/master/Documentation/skica%20DS1.jpg)
 
-### 2.3 User Characteristics
 
-FinTrack is intended for students who want to monitor their personal finances.
+### 2.2.4. Dijagram aktivnosti – Unos prihoda ili troška
 
-Target users have basic to intermediate digital skills and are regular users of digital tools. No technical background is required, and the app is designed to be simple and intuitive. It is expected that users will use the app regularly, either daily or weekly, depending on their financial activity.
+Dijagram aktivnosti prikazuje tijek koraka koje korisnik i sustav izvršavaju u okviru slučaja korištenja **Unos prihoda ili troška**.  
+Korištene su dvije swimlane trake:  
+- **Student:** korisnik koji inicira i unosi podatke  
+- **Sustav:** komponente koje obrađuju unos i daju povratne informacije
 
-### 2.4 Constraints
+**Glavni tok aktivnosti:**
 
-Because FinTrack handles personal financial data (income, expenses, savings), the application stores all data locally. It does not use an internet connection or external services.
+1. Student započinje aktivnost odabirom opcije za unos transakcije.
+2. Sustav prikazuje formu za unos podataka.
+3. Student unosi podatke i potvrđuje.
+4. Sustav validira unesene podatke.
+5. Dijagram uključuje grananje:
+     - Ako su podaci ispravni:
+     - Sustav sprema transakciju u bazu
+     - Prikazuje se poruka o uspješno spremljenoj transakciji
+     - Prikazuje se poruka o grešci, ako podaci nisu ispravni
 
-Due to the app’s limited scope and local functionality, no critical security risks or complex integrations are expected. Current personal computer specifications (Windows/macOS) are more than sufficient to run the application smoothly.
+Oba toka završavaju završnim čvorom.
 
-### 2.5 Assumptions and Dependencies
+**Dijagram aktivnosti:**
 
-The system is based on a single-user model where each student tracks their finances locally. It is assumed that users' financial behavior patterns remain stable and no major changes requiring adjustments to the requirements will occur during the development period.
+![skica DA1](https://github.com/foivz/pi2025-zadace-mbarnjak23/blob/master/Documentation/skica%20DA1.jpg)
 
-It is also assumed that no significant changes will take place in operating systems (Windows/macOS) or technologies (e.g. SQLite) that would impact the application’s operation. If such changes occur, some requirements might need adjustments.
 
-Since the application does not interact with external systems or regulatory bodies, no legal or technical changes are expected to affect the current development.
+### 2.2.5. Dijagram klasa – Unos prihoda ili troška
 
-### 2.6 Other
+Dijagram klasa prikazuje statičku strukturu sustava FinTrack relevantnu za slučaj korištenja **Unos prihoda ili troška**, uključujući sve povezane entitete i njihove odnose.
 
-No additional elements requiring special elaboration.
+**Klase:**
 
----
+- **Unos** – predstavlja jedan financijski zapis, koji može biti prihod ili trošak. Sadrži atribute kao što su iznos, vrsta, opis, datum i referencu na kategoriju.
+- **Kategorija** – unaprijed definirana grupa kojoj `Unos` pripada (npr. Hrana, Prijevoz). Sadrži identifikator i naziv.
+- **UnosRepository** – servisna klasa zadužena za upravljanje unosima. Sadrži metode za dohvat, unos, brisanje, ažuriranje i pretraživanje unosa.
+- **KategorijaRepository** – servisna klasa za dohvat svih kategorija iz baze.
+- **Baza podataka** – sloj koji omogućuje komunikaciju s fizičkom bazom putem metode `dohvatiPodatke()`. Koriste ga sve servisne klase.
 
-## 3. FUNCTIONAL REQUIREMENTS
+**Ključni odnosi:**
 
-|  ID  | Requirement | Justification | Verification Method | Priority [1–5] | Source |
-|------|-------------|----------------|----------------------|----------------|--------|
-| FZ-1 | The system will allow users to view a list of recorded income and expenses. | Users need a clear overview of past transactions to analyze spending and plan finances. | After entering data, users can view the list in table or list format. | 1 | User requirement – student |
-| FZ-2 | The system will allow users to add new income or expenses. | Recording transactions is essential functionality. | After submitting a form, the new record is shown in the list. | 1 | User requirement – student |
-| FZ-3 | The system will show a pie chart displaying expenses by category. | Visual representation helps users better understand spending habits. | After adding expenses in multiple categories, the pie chart must show category distribution. | 2 | User requirement – student |
-| FZ-4 | The system will allow users to set spending limits for specific categories. | Limits help users control costs and avoid overspending. | The app alerts users when the limit is exceeded. | 2 | User requirement – student |
-| FZ-5 | The system will allow users to define savings goals over a time period. | Setting goals encourages better financial planning. | The app displays savings progress. | 3 | User requirement – student |
-| FZ-6 | The system will show the user's financial history. | Reviewing past months helps users identify habits and trends. | Users can select a date range to view past transactions. | 3 | User requirement – student |
-| FZ-7 | The system will include a login form for users. | Login helps protect data and enables possible future multi-user support. | The system shows the main screen only after successful login. | 4 | User requirement – student |
-| FZ-8 | The system will generate a monthly expense report. | The report will include totals, category summaries, and comparisons across months with tables and charts. | After data entry, a full report view is available. | 1 | User requirement – student |
+- Jedan **Unos** pripada jednoj **Kategoriji** (`1 — 0..*`, agregacija)
+- Jedan **UnosRepository** upravlja s više **Unosa** (`1 — 0..*`, kompozicija)
+- Jedan **UnosRepository** koristi **Bazu podataka** (`1 — 1`, agregacija)
+- Jedan **KategorijaRepository** koristi **Bazu podataka** (`1 — 1`, agregacija)
 
-### 3.1 Requirements Implementation Plan
+**Dijagram klasa:**
 
-In the initial version of FinTrack, the following features will be implemented:
+![skica DK1](https://github.com/foivz/pi2025-zadace-mbarnjak23/blob/master/Documentation/skica%20DK1.jpg)
 
-- FZ-1 – View list of all income and expenses  
-- FZ-2 – Add new income or expense  
-- FZ-3 – Show pie chart of expenses by category  
-- FZ-4 – Set spending limits by category  
-- FZ-6 – View financial history  
-- FZ-7 – User login
 
-In later versions, the following features will be implemented:
+## 2.3. Specifikacija slučaja korištenja - Prikaz statistike
 
-- FZ-5 – Set savings goals  
-- FZ-8 – Generate monthly reports
+## 2.3.1. Detaljna specifikacija slučaja korištenja – Prikaz statistike 
 
-Future upgrades under consideration:
+| Naziv | Prikaz statistike |
+|-------|-------------------------------|
+| Kratki opis | Korisnik pregledava statistički prikaz svojih prihoda i troškova za odabrani mjesec u obliku tablice. Prikaz uključuje podjelu po kategorijama te omogućuje vizualni uvid u strukturu potrošnje. |
+| Sudionici | Student |
+| Okidač | Korisnik otvara modul za statistiku i odabire vremensko razdoblje |
+| Preduvjet | Korisnik mora biti prijavljen te mora imati barem jednu transakciju u odabranom razdoblju |
+| Stanje sustava nakon uspješnog izvršenja | Prikazana je tablica sa statistikom potrošnje prema kategorijama |
+| Iznimke | Za odabrani mjesec ne postoji nijedna transakcija |
+| Stanje sustava nakon pojave iznimke | Prikazuje se poruka "Nema dostupnih podataka za prikaz statistike" |
+| Standardni proces | (1) Korisnik otvara modul za statistiku  <br> (2) Sustav prikazuje izbornik za odabir razdoblja  <br> (3) Korisnik odabire mjesec i godinu  <br> (4) Sustav dohvaća podatke o transakcijama  <br> (5) Sustav izračunava udjele po kategorijama  <br> (6) Sustav prikazuje tablicu |
+| Alternativni procesi | A – Nema transakcija za odabrano razdoblje  <br> (4a) Sustav ne pronalazi podatke  <br> (5a) Prikazuje se poruka o nedostatku podataka  <br> (6a) Korisnik može odabrati drugo razdoblje |
 
-- Multi-user mode  
-- Cloud synchronization  
-- Export to PDF/Excel  
-- Advanced analytics and spending predictions
 
----
 
-## 4. NON-FUNCTIONAL REQUIREMENTS
+### 2.3.2. Skice ekrana uključenih u - Prikaz statistike 
 
-### 4.1 User Interface
+U nastavku je prikazana skica ekrana koji je uključen u slučaj korištenja **Prikaz statistike **.
 
-- NFZ-1 – GUI-based interaction  
-- NFZ-2 – Minimalist and modern design suited to students  
-- NFZ-3 – Simple color scheme and clean controls for better readability
+**Skica - Statistika troškova**
 
-### 4.2 Usability
+Korisniku se prikazuje kružni grafikon  koji vizualizira udio potrošnje po kategorijama za odabrani vremenski period.  
+Svaki sektor grafikona prikazuje postotak koji određena kategorija (npr. Hrana i piće, Stanovanje, Prijevoz) zauzima u ukupnim troškovima.
 
-- NFZ-4 – Fast and easy input through a clear form  
-- NFZ-5 – Clear labels and icons for intuitive use  
-- NFZ-6 – No technical knowledge required
+Skica uključuje:
+- Naslov “Statistika troškova”
+- Prikaz podataka u postocima za svaku kategoriju
+- Boje i oznake koje vizualno razlikuju kategorije
 
-### 4.3 Performance
 
-- NFZ-7 – Data display and storage within 2 seconds  
-- NFZ-8 – Uses a local database, no internet required
+**Prikaz ekrana:**
 
-### 4.4 Platform and Environment
+![Statistika troškov](https://github.com/foivz/pi2025-zadace-mbarnjak23/blob/master/Documentation/Prikaz%20statistike.jpg)
 
-- NFZ-9 – Works on Windows 10+ and macOS Big Sur+
 
-### 4.5 Security and Privacy
+### 2.3.3. Dijagram slijeda - Prikaz statistike
 
-- NFZ-10 – All data is stored locally; no third-party sharing
+Dijagram slijeda prikazuje komunikaciju između sudionika i komponenti sustava tijekom izvođenja slučaja korištenja **Prikaz statistike**.
 
-### 4.6 Other
+**Kratak opis:**
 
-No additional non-functional elements identified.
+1. Student inicira prikaz statistike otvaranjem odgovarajućeg modula.
+2. UI prikazuje izbor za vremensko razdoblje, a korisnik odabire željeni mjesec/godinu.
+3. Kontroler šalje zahtjev Servisu statistike, koji komunicira s bazom podataka.
+4. Sustav dohvaća sve transakcije za zadano razdoblje i izračunava udjele po kategorijama.
+5. Na temelju rezultata, sustav prikazuje tablicu ili poruku da nema dostupnih podataka.
 
----
+**Alternativni tok:**
 
-## 5. UI Sketches
+Ako za odabrano razdoblje **ne postoje podaci**, sustav vraća poruku umjesto prikaza grafikona.
 
-### 5.1 Login Screen
+**Dijagram slijeda:**
 
-![Login Screen](https://github.com/marinobarnjak/FinTrack/blob/main/Documentation/Prijava%20korisnika.png)
+![skica DS2](https://github.com/foivz/pi2025-zadace-mbarnjak23/blob/master/Documentation/skica%20DS2.jpg)
 
-### 5.2 New Entry
 
-![New Entry Screen](https://github.com/marinobarnjak/FinTrack/blob/main/Documentation/Novi%20unos.png)
+### 2.3.4. Dijagram aktivnosti - Prikaz statistike
 
-### 5.3 Expense Statistics (Pie Chart)
+Dijagram aktivnosti prikazuje tok aktivnosti koje se odvijaju tijekom slučaja korištenja **Prikaz statistike**.  
+Korisnik otvara modul za statistiku, odabire vremensko razdoblje, a sustav dohvaća relevantne podatke i prikazuje tablicu ili poruku da nema dostupnih podataka.
 
-![Expense Statistics Pie Chart](https://github.com/marinobarnjak/FinTrack/blob/main/Documentation/Statistika%20tro%C5%A1kova%20(pie%20chart).png)
+**Glavni tok aktivnosti:**
+
+1. Otvaranje modula za statistiku  
+2. Prikaz izbornika za odabir razdoblja  
+3. Odabir razdoblja  
+4. Dohvat podataka iz baze  
+5. Grananje na temelju rezultata:
+     - Ako postoje podaci:
+     - Izračun udjela po kategorijama
+     - Prikaz tablice
+     - Ako nema podataka:
+     - Prikaz poruke: "Nema podataka za prikaz"
+
+**Dijagram aktivnosti:**
+
+![skica DA2](https://github.com/foivz/pi2025-zadace-mbarnjak23/blob/master/Documentation/skica%20DA2.jpg)
+
+
+### 2.3.5. Dijagram klasa - Prikaz statistike
+
+Dijagram klasa prikazuje statičku strukturu sustava **FinTrack** relevantnu za slučaj korištenja **Prikaz statistike**, u kojem se korisniku prikazuju sažeti podaci o financijskim unosima, grupirani po kategorijama.
+
+**Klase:**
+
+- **Statistika** – model rezultata obrade podataka. Sadrži naziv kategorije, ukupan iznos i postotak udjela u ukupnoj potrošnji.
+- **Unos** – predstavlja osnovnu jedinicu financijskog zapisa. Sadrži podatke poput vrste, opisa, iznosa i pripadajuće kategorije.
+- **Kategorija** – sadrži identifikator i naziv kategorije kojoj unos pripada (npr. Hrana, Prijevoz).
+- **StatistikaRepository** – servisna klasa koja izračunava statistiku na temelju svih unosa i vraća listu objekata tipa `Statistika`.
+- **Baza podataka** – sloj koji omogućuje komunikaciju s fizičkom bazom podataka. Sadrži metodu `dohvatiPodatke()` koju koristi `StatistikaRepository`.
+
+**Ključni odnosi:**
+
+- Jedan **Unos** pripada jednoj **Kategoriji** (`1 — 0..*`, agregacija)
+- Jedan **StatistikaRepository** koristi više instanci **Unosa** kao ulazne podatke (`1 — 0..*`)
+- Jedan **StatistikaRepository** vraća više instanci klase **Statistika** (`1 — 0..*`)
+- Jedan **StatistikaRepository** koristi **Bazu podataka** (`1 — 1`, agregacija)
+
+**Dijagram klasa:**
+
+![skica DK2](https://github.com/foivz/pi2025-zadace-mbarnjak23/blob/master/Documentation/skica%20DK2.jpg)
+
+
+## 2.4. Kompletan dijagram klasa
+
+Kompletan dijagram klasa prikazuje sve domenske i servisne klase sustava **FinTrack**, kao i njihove međusobne odnose i povezanost s bazom podataka. Obuhvaća funkcionalnosti oba slučaja korištenja: **Unos prihoda ili troška** i **Prikaz statistike**.
+
+#### **Klase:**
+
+- **Unos** – osnovna jedinica zapisa u sustavu. Sadrži atribute kao što su vrsta (prihod/trošak), datum, iznos, opis i referencu na kategoriju.
+- **Kategorija** – predstavlja unaprijed definiranu grupu kojoj pripada unos, sadrži identifikator i naziv.
+- **Statistika** – klasa za prikaz rezultata obrade podataka. Sadrži naziv kategorije, ukupan iznos i postotak u ukupnoj potrošnji.
+- **UnosRepository** – servisna klasa koja upravlja unosima. Implementira operacije za dohvat, unos, ažuriranje, brisanje i pretraživanje.
+- **KategorijaRepository** – servisna klasa za dohvat dostupnih kategorija iz baze podataka.
+- **StatistikaRepository** – servisna klasa koja na temelju svih unosa izračunava sažetak po kategorijama i vraća popis `Statistika` objekata.
+- **Baza podataka** – sloj koji omogućuje komunikaciju sa stvarnom bazom podataka. Koriste ga sve servisne klase putem metode `dohvatiPodatke()`.
+
+#### **Ključni odnosi:**
+
+- Jedan **Unos** pripada jednoj **Kategoriji** (`1 — 0..*`, agregacija)
+- Jedan **UnosRepository** upravlja s više **Unosa** (`1 — 0..*`, kompozicija)
+- Jedan **UnosRepository** koristi **Bazu podataka** (`1 — 1`, agregacija)
+- Jedan **KategorijaRepository** koristi **Bazu podataka** (`1 — 1`, agregacija)
+- Jedan **StatistikaRepository** koristi više **Unosa** (`1 — 0..*`, asocijacija)
+- Jedan **StatistikaRepository** vraća više instanci klase **Statistika** (`1 — 0..*`, asocijacija)
+- Jedan **StatistikaRepository** koristi **Bazu podataka** (`1 — 1`, agregacija)
+
+**Dijagram:**
+
+![Kompletan DK](https://github.com/foivz/pi2025-zadace-mbarnjak23/blob/master/Documentation/kompletan%20DK.jpg)
+
+
+## 2.5. Kompletan model podataka (ERA dijagram)
+
+ERA model prikazuje strukturu baze podataka sustava **FinTrack**. Model se sastoji od tri osnovna entiteta: `Korisnik`, `Unos` i `Kategorija`, koji čine srž aplikacije za upravljanje osobnim financijama. Entiteti su povezani relacijama koje odražavaju logiku sustava.
+
+**Entiteti:**
+
+- **Korisnik**
+  - `Id` (PK) – jedinstveni identifikator korisnika
+  - `Email` – adresa korisnika
+  - `KorisnickoIme` – korisničko ime
+  - `Lozinka` – lozinka za prijavu
+
+- **Unos**
+  - `Id` (PK) – jedinstveni identifikator unosa
+  - `Vrsta` – prihod ili trošak
+  - `Datum` – datum unosa
+  - `Opis` – opis unosa
+  - `Iznos` – novčani iznos
+  - `KorisnikId` (FK) – strani ključ koji povezuje unos s korisnikom
+  - `KategorijaId` (FK) – strani ključ koji povezuje unos s kategorijom
+
+- **Kategorija**
+  - `Id` (PK) – jedinstveni identifikator kategorije
+  - `Naziv` – naziv kategorije (npr. Hrana, Prijevoz, Stanarina)
+
+**Relacije:**
+
+- Jedan **Korisnik** može imati više **Unosa** (`1 — *`)
+- Jedna **Kategorija** može biti povezana s više **Unosa** (`1 — *`)
+
+**Napomena:**
+Entitet `Statistika` **nije uključen** u ERA model jer se ne pohranjuje u bazu podataka. Riječ je o privremenoj strukturi koja se koristi isključivo za prikaz rezultata unutar aplikacije i računa se iz postojećih podataka.
+
+**ERA dijagram:**
+
+![ERA](https://github.com/foivz/pi2025-zadace-mbarnjak23/blob/master/Documentation/ERA.jpg)
+
+
