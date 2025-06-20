@@ -142,7 +142,7 @@ Dijagram klasa prikazuje statičku strukturu sustava FinTrack relevantnu za slu�
 
 **Dijagram klasa:**
 
-![skica DK1](https://github.com/marinobarnjak/FinTrack/blob/main/Documentation/skica%20DK1..jpg)
+![skica DK1](https://github.com/marinobarnjak/FinTrack/blob/main/Documentation/skica%20DK1.jpg)
 
 
 ## 2.3. Specifikacija slučaja korištenja - Prikaz statistike
@@ -248,7 +248,7 @@ Dijagram klasa prikazuje statičku strukturu sustava **FinTrack** relevantnu za 
 
 **Dijagram klasa:**
 
-![skica DK2](https://github.com/marinobarnjak/FinTrack/blob/main/Documentation/skica%20DK2..jpg)
+![skica DK2](https://github.com/marinobarnjak/FinTrack/blob/main/Documentation/skica%20DK2.jpg)
 
 
 ## 2.4. Kompletan dijagram klasa
