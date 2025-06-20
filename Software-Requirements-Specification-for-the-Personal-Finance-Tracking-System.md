@@ -315,6 +315,6 @@ Entitet `Statistika` **nije uključen** u ERA model jer se ne pohranjuje u bazu 
 
 **ERA dijagram:**
 
-![ERA](https://github.com/marinobarnjak/FinTrack/blob/main/Documentation/ERA..jpg)
+![ERA](https://github.com/marinobarnjak/FinTrack/blob/main/Documentation/ERA.jpg)
 
 
